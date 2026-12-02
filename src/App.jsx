@@ -3,7 +3,8 @@ import {
   Home, Users, PiggyBank, HandCoins, CalendarDays, Megaphone, FileText,
   Award, LogIn, UserPlus, Check, X, ChevronRight, ChevronLeft, Plus,
   Download, ShieldCheck, Wallet, LogOut, Menu, Loader2, AlertCircle,
-  CheckCircle2, Landmark, User, RefreshCw, Eye, EyeOff, ImagePlus, Wifi, WifiOff, QrCode
+  CheckCircle2, Landmark, User, RefreshCw, Eye, EyeOff, ImagePlus, Wifi, WifiOff, QrCode,
+  Phone, Mail, HeartHandshake
 } from "lucide-react";
 import { signIn, signUp, signOut, getSession, onAuthChange } from "./lib/auth.js";
 import { supabase } from "./lib/supabaseClient.js";
@@ -45,6 +46,10 @@ function useFonts() {
 
 const GROUP_NAME = "Nguumo Young Investors Self Help Group";
 const GROUP_SHORT = "NYISH";
+const GROUP_TAGLINE = "A NYOTA community of young investors — growing together through savings, credit access and mutual support.";
+// TODO: replace with the group's real contact details
+const GROUP_PHONE = "0700000000";
+const GROUP_EMAIL = "info@nyish.co.ke";
 const LARGE_LOAN_THRESHOLD = 50000;
 const LOAN_INTEREST_RATE_PCT = 10;
 
@@ -442,8 +447,91 @@ function Toast({ msg }) {
   );
 }
 
+
+/* ------------------------------ Landing page ------------------------------ */
+function LandingPage({ goLogin, goRegister }) {
+  useFonts();
+  const offers = [
+    { icon: PiggyBank, title: "Savings & Contributions", text: "Track monthly contributions and savings with full transparency for every member." },
+    { icon: HandCoins, title: "Loans & Credit", text: "Apply for loans, track repayments and manage your credit standing easily online." },
+    { icon: HeartHandshake, title: "Welfare & Mutual Support", text: "Support members through hardship with fines, rotation (merry-go-round) and welfare managed in one place." },
+  ];
+  return (
+    <div style={{ fontFamily: "Work Sans, sans-serif", background: "#F7F2E4", minHeight: "100vh", maxWidth: 430, margin: "0 auto", color: "#3A1F16" }}>
+      <header style={{ display: "flex", alignItems: "center", justifyContent: "space-between", padding: "12px 16px", background: "#6B3A28" }}>
+        <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
+          <Seal size={30} />
+          <span style={{ color: "#F7F2E4", fontFamily: "Fraunces, serif", fontWeight: 600 }}>{GROUP_SHORT}</span>
+        </div>
+        <div style={{ display: "flex", gap: 8 }}>
+          <button onClick={goRegister} style={{ background: "transparent", color: "#F7F2E4", border: "1px solid rgba(247,242,228,0.4)", borderRadius: 10, padding: "6px 12px", fontSize: 12.5, fontWeight: 600, cursor: "pointer" }}>Apply to Join</button>
+          <button onClick={goLogin} style={{ background: "#C99A2E", color: "#6B3A28", border: "none", borderRadius: 10, padding: "6px 12px", fontSize: 12.5, fontWeight: 700, cursor: "pointer" }}>Login</button>
+        </div>
+      </header>
+
+      <section style={{ background: "radial-gradient(circle at 30% 0%, #8B5540, #3A1F16 70%)", color: "#F7F2E4", padding: "44px 22px 48px", textAlign: "center", borderBottomLeftRadius: 28, borderBottomRightRadius: 28 }}>
+        <Seal size={72} />
+        <h1 style={{ fontFamily: "Fraunces, serif", fontSize: 28, fontWeight: 600, margin: "16px 0 8px", lineHeight: 1.2 }}>{GROUP_NAME}</h1>
+        <p style={{ fontSize: 14.5, color: "#E4DABB", lineHeight: 1.55, margin: "0 auto 24px", maxWidth: 320 }}>{GROUP_TAGLINE}</p>
+        <div style={{ display: "flex", flexDirection: "column", gap: 10, maxWidth: 280, margin: "0 auto" }}>
+          <Btn full variant="gold" icon={<LogIn size={16} />} onClick={goLogin}>Login to Member Portal</Btn>
+          <Btn full variant="ghost" icon={<UserPlus size={16} />} onClick={goRegister}><span style={{ color: "#F7F2E4" }}>Apply to Join</span></Btn>
+        </div>
+      </section>
+
+      <section style={{ padding: "28px 18px 8px" }}>
+        <div style={{ fontSize: 11.5, letterSpacing: 1.4, textTransform: "uppercase", color: "#8B4A2B", fontWeight: 700, textAlign: "center" }}>What we offer</div>
+        <div style={{ display: "grid", gap: 12, marginTop: 14 }}>
+          {offers.map(({ icon: Icon, title, text }) => (
+            <Card key={title}>
+              <div style={{ display: "flex", gap: 12, alignItems: "flex-start" }}>
+                <div style={{ width: 40, height: 40, borderRadius: 12, background: "#F1E6C8", display: "flex", alignItems: "center", justifyContent: "center", flexShrink: 0 }}>
+                  <Icon size={20} color="#6B3A28" />
+                </div>
+                <div>
+                  <div style={{ fontFamily: "Fraunces, serif", fontSize: 16, fontWeight: 600, color: "#6B3A28" }}>{title}</div>
+                  <div style={{ fontSize: 13, color: "#5B5138", lineHeight: 1.5, marginTop: 3 }}>{text}</div>
+                </div>
+              </div>
+            </Card>
+          ))}
+        </div>
+      </section>
+
+      <section style={{ padding: "20px 18px 8px" }}>
+        <Card>
+          <div style={{ fontFamily: "Fraunces, serif", fontSize: 17, fontWeight: 600, color: "#6B3A28", marginBottom: 4 }}>How joining works</div>
+          {["Apply to join with your details", "The Chairperson reviews and approves your application", "Sign in to the portal — your certificate, savings and loans are all there"].map((t, i) => (
+            <div key={i} style={{ display: "flex", gap: 10, marginTop: 10, fontSize: 13, color: "#5B5138", alignItems: "flex-start" }}>
+              <span style={{ width: 22, height: 22, borderRadius: "50%", background: "#C99A2E", color: "#6B3A28", fontWeight: 700, fontSize: 12, display: "flex", alignItems: "center", justifyContent: "center", flexShrink: 0 }}>{i + 1}</span>
+              <span style={{ lineHeight: 1.45 }}>{t}</span>
+            </div>
+          ))}
+        </Card>
+      </section>
+
+      <section style={{ padding: "20px 18px 8px" }}>
+        <div style={{ fontSize: 11.5, letterSpacing: 1.4, textTransform: "uppercase", color: "#8B4A2B", fontWeight: 700, textAlign: "center" }}>Get in touch</div>
+        <div style={{ display: "grid", gap: 10, marginTop: 12 }}>
+          <a href={`tel:${GROUP_PHONE}`} style={contactLinkStyle}><Phone size={16} /> Phone / WhatsApp {GROUP_PHONE}</a>
+          <a href={`mailto:${GROUP_EMAIL}`} style={contactLinkStyle}><Mail size={16} /> {GROUP_EMAIL}</a>
+        </div>
+      </section>
+
+      <footer style={{ textAlign: "center", fontSize: 11.5, color: "#8B8264", padding: "26px 18px 30px", lineHeight: 1.7 }}>
+        <div>
+          <button onClick={goLogin} style={footLinkStyle}>Member Login</button> · <button onClick={goRegister} style={footLinkStyle}>Apply to Join</button>
+        </div>
+        © {new Date().getFullYear()} {GROUP_NAME}. All rights reserved.
+      </footer>
+    </div>
+  );
+}
+const contactLinkStyle = { display: "flex", alignItems: "center", gap: 10, background: "#FFFDF8", border: "1px solid #EAE0C4", borderRadius: 12, padding: "12px 14px", color: "#6B3A28", fontSize: 14, fontWeight: 600, textDecoration: "none" };
+const footLinkStyle = { background: "none", border: "none", color: "#8B4A2B", fontWeight: 600, cursor: "pointer", padding: 0, fontSize: 11.5 };
+
 /* ------------------------------ Auth screens ------------------------------ */
-function AuthShell({ children }) {
+function AuthShell({ children, onBack }) {
   useFonts();
   return (
     <div
@@ -458,6 +546,11 @@ function AuthShell({ children }) {
         fontFamily: "Work Sans, sans-serif",
       }}
     >
+      {onBack && (
+        <button onClick={onBack} style={{ alignSelf: "flex-start", background: "none", border: "none", color: "#C9BE9E", fontSize: 13, cursor: "pointer", padding: 0, marginBottom: 10, display: "flex", alignItems: "center", gap: 4 }}>
+          <ChevronLeft size={16} /> Back to home
+        </button>
+      )}
       <Seal size={64} />
       <div style={{ color: "#F7F2E4", fontFamily: "Fraunces, serif", fontSize: 24, fontWeight: 600, marginTop: 14, textAlign: "center" }}>
         {GROUP_SHORT}
@@ -793,7 +886,7 @@ export default function NyishApp() {
   const [constitution, setConstitution] = useState(DEFAULT_CONSTITUTION);
   const [fines, setFines] = useState([]);
   const [rotation, setRotation] = useState({ order: [], currentIndex: 0, cyclesCompleted: 0 });
-  const [authMode, setAuthMode] = useState("login");
+  const [authMode, setAuthMode] = useState("landing");
   const [me, setMe] = useState(null);
   const [page, setPage] = useState("home");
   const [morePage, setMorePage] = useState(null);
@@ -897,9 +990,13 @@ export default function NyishApp() {
     );
   }
 
+  if (!me && authMode === "landing") {
+    return <LandingPage goLogin={() => setAuthMode("login")} goRegister={() => setAuthMode("register")} />;
+  }
+
   if (!me) {
     return (
-      <AuthShell>
+      <AuthShell onBack={() => setAuthMode("landing")}>
         {authMode === "login" ? (
           <LoginScreen
             onLogin={async (member) => {
@@ -1000,6 +1097,7 @@ export default function NyishApp() {
   const handleLogout = async () => {
     await signOut();
     setMe(null);
+    setAuthMode("landing");
     setPage("home");
     setMembers([]); setSavings([]); setLoans([]); setMeetings([]);
     setAnnouncements([]); setFines([]);
